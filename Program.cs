@@ -49,18 +49,68 @@ public class SinglyLinkedList{
             Console.WriteLine(current.data);
         }
     }
+    public int Count()
+    {
+        int count = 0;
+        Node current = header;
+        do
+        {
+            current = current.link;
+            count++;
+        }while(current.link!= null);
+        return count;
+    }
+    public int Sum()
+    {
+        return 0;
+    }
+    public static bool CheckPythagoreTriplet(int a, int b, int c)
+    {
+        int max = Math.Max(Math.Max(a, b), c);
+        return max*max == (a*a+b*b+c*c-max*max);
+    }
+    public void PythagoreTriplet(){
+        for (Node a = header.link; a != null; a=a.link){
+            for (Node b = a.link; b!= null;b=b.link){
+                for (Node c = b.link; c!= null;c=c.link){
+                    int x = int.Parse(a.data.ToString());
+                    int y = int.Parse(b.data.ToString());
+                    int z = int.Parse(c.data.ToString());
+                    if (CheckPythagoreTriplet(x,y,z)){
+                        Console.WriteLine($"{x},{y},{z}");
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    public void Reverse()
+    {
+        
+    }
+    public void Sort()
+    {
+        
+    }
 }
+//Cài đặt lớp DoubleLinkedList với các yêu cầu
+//tương tự như SinglyLinkedList
 public class Program
 {
 static void Main(string[] args)
   {
     SinglyLinkedList list = new SinglyLinkedList();
     list.Insert("5", "Header");
-    list.Insert("15", "5");
-    list.Insert("20", "15");
+    list.Insert("3", "5");
+    list.Insert("20", "3");
+    list.Insert("4", "20");
     list.Print();
+    Console.WriteLine($"Count: {list.Count()}");
     Console.WriteLine("===");
-    list.Remove("15");
+    /*list.Remove("15");
     list.Print();
+    Console.WriteLine($"Count: {list.Count()}");*/
+    list.PythagoreTriplet();
+
   }
 }
